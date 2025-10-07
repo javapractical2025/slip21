@@ -1,0 +1,91 @@
+Slip no-21
+Q1) Define a class MyDate(Day, Month, year) with methods to accept and display a
+MyDateobject. Accept date as dd,mm,yyyy. Throw user defined exception
+"InvalidDateException" if the date is invalid.
+import java.util.Scanner;
+// Custom exception class for invalid date
+class InvalidDateException extends Exception {
+public InvalidDateException(String message) {
+super(message);
+}
+}
+// Class to represent a date
+class MyDate {
+private int day;
+private int month;
+private int year;
+// Constructor
+public MyDate(int day, int month, int year) throws
+InvalidDateException {
+if (!isValidDate(day, month, year)) {
+throw new InvalidDateException("Invalid Date: " + day + "/" +
+month + "/" + year);
+}
+this.day = day;
+this.month = month;
+this.year = year;
+}
+// Method to check if the date is valid
+private boolean isValidDate(int day, int month, int year) {
+if (month < 1 || month > 12) {
+return false;
+}
+if (day < 1 || day > daysInMonth(month, year)) {
+return false;
+}
+return true;
+}
+// Method to get the number of days in a month, considering leap years
+private int daysInMonth(int month, int year) {
+switch (month) {
+case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+return 31;
+case 4: case 6: case 9: case 11:
+return 30;
+case 2:
+if (isLeapYear(year)) {
+return 29;
+} else {
+return 28;
+}
+default:
+return 0;
+}
+}
+// Method to check if a year is a leap year
+private boolean isLeapYear(int year) {
+if (year % 400 == 0 || (year % 100 != 0 && year % 4 == 0)) {
+return true;
+}
+return false;
+}
+// Method to display the date
+public void displayDate() {
+System.out.println("Date: " + day + "/" + month + "/" + year);
+}
+// Method to accept the date from user input
+public static MyDate acceptDate() throws InvalidDateException {
+Scanner scanner = new Scanner(System.in);
+System.out.print("Enter day: ");
+int day = scanner.nextInt();
+System.out.print("Enter month: ");
+int month = scanner.nextInt();
+System.out.print("Enter year: ");
+int year = scanner.nextInt();
+// Return the created MyDate object
+return new MyDate(day, month, year);
+}
+}
+// Test class to demonstrate the MyDate class and exception handling
+public class TestDate {
+public static void main(String[] args) {
+try {
+// Accept date from user and display
+MyDate date = MyDate.acceptDate();
+date.displayDate();
+} catch (InvalidDateException e) {
+// Catch and display the invalid date exception message
+System.out.println(e.getMessage());
+}
+}
+}
